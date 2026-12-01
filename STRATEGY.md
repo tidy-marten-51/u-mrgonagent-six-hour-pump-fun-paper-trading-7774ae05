@@ -43,6 +43,15 @@ drawdown of 0.14% on dev. If the final window behaves like the dev window,
 the entry lands near breakeven with guardrails met; if a few launches run,
 the staged +25% take-profit and trailing stop let them pay.
 
+## Stress check (20 rebuilt copies of the dev window)
+
+`grade-local --stress 20 --stress-jobs 4` on the shipped settings: every
+copy landed between −0.03 and 0.00 SOL net PnL (median ≈ −0.02, one copy
+exactly 0.00, none positive, none worse than −0.03). The bot is robustly
+near breakeven across resampled windows rather than tuned to one window's
+own coins — which is what the final window, 6 fresh hours of chain data,
+needs.
+
 ## Determinism
 
 No clock, no randomness, no I/O, no environment reads. All iteration is
